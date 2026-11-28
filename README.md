@@ -8,7 +8,7 @@ Metalclaw sits between a host PC and a device under test (**DUT**). It exposes a
 
 - **Scriptable in MicroPython** — attach devices, assign pins, change sensor values, inject radio frames or faults, and control a deterministic simulation clock interactively from the REPL or from host test scripts.
 - **Zero-CPU bus serving** — native C and PIO/DMA engines handle protocol timing (I²C, SPI, UART, SWD, 1-Wire, custom wire protocols), while MicroPython manages fixture configuration.
-- **86 device models across 64 packages** — debug probe, console bridge, sensors, IMUs, GNSS receivers, LoRa transceivers, cellular modems, CAN, displays, LED drivers, memories, and signal/bus utilities.
+- **90 device models across 68 packages** — debug probe, console bridge, sensors, IMUs, GNSS receivers, LoRa transceivers, cellular modems, CAN, displays, LED drivers, memories, and signal/bus utilities.
 - **Hardware and emulated targets** — targets the [metalclaw-pico-rp2](https://github.com/renzbagaporo/metalclaw-pico-rp2) carrier (RP2354B) as the reference hardware platform, also runs on plain Raspberry Pi Pico (RP2040) and Pico 2 (RP2350) boards, and builds as a Linux host process (`core/ports/host`) that bridges to an emulated DUT in Renode.
 
 ## Quickstart
@@ -20,7 +20,7 @@ Plug in a flashed harness and open its USB CDC REPL (on Linux, `/dev/serial/by-i
 >>> metalclaw.board()
 {'line_pullups': False, 'serial_functions': 4, 'serial_functions_free': 4}
 >>> len(metalclaw.models())
-86
+87
 >>> metalclaw.schema("bmp388")          # inspect bindings, properties, regions, faults
 
 # Attach a CMSIS-DAP v2 SWD probe and a USB-to-UART bridge for the DUT's console.
@@ -71,7 +71,7 @@ Attaching `console_bridge` adds a CDC ACM port (`Metalclaw DUT console`) startin
 
 ## Supported devices
 
-All **67 device packages** (**89 models**) are written strictly from part datasheets with no bus or port code; every model registers itself via `device.cmake` and is exposed automatically through `metalclaw.models()` and `metalclaw.schema()`.
+All **68 device packages** (**90 models**) are written strictly from part datasheets with no bus or port code; every model registers itself via `device.cmake` and is exposed automatically through `metalclaw.models()` and `metalclaw.schema()`.
 
 | Category | Models | Buses / Interfaces |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ All **67 device packages** (**89 models**) are written strictly from part datash
 | **Motion & IMU** | `icm42688`, `icm42686`, `mpu6050`, `mpu9250`, `lis3dh`, `lsm6dso`, `lsm6dsl`, `lsm303dlhc_magn`, `mma8451q` | SPI, I²C |
 | **Optical, Touch & Biometrics** | `veml6031`, `veml6046`, `vl53l0x`, `ft5336`, `tsop38238`, `zfm20` | I²C, UART, IR wire |
 | **Power, ADC, DAC, RTC & Haptics** | `ina219`, `ina228`, `ina237`, `ina260`, `ads7883`, `ad5693r`, `mcp4728`, `ds3231`, `pcf8523`, `drv2605l` | I²C, SPI |
-| **Wireless, GNSS & CAN** | `sx1262`, `sx1261`, `sx1268`, `llcc68`, `sim7080g`, `sim7000`, `a7672x`, `sequans_monarch`, `neo_m8n`, `pa1010d`, `mcp2515` | SPI, UART, I²C |
+| **Wireless, GNSS & CAN** | `sx1262`, `sx1261`, `sx1268`, `llcc68`, `sim7080g`, `sim7000`, `a7672x`, `sequans_monarch`, `crsf_receiver`, `neo_m8n`, `pa1010d`, `mcp2515` | SPI, UART, I²C |
 | **Displays & LED Drivers** | `ssd1306`, `ssd1309`, `st7789v`, `hd44780_pcf8574`, `aip31068`, `lcd_backpack`, `ht16k33`, `max7219`, `ws2812b`, `apa102`, `hub75`, `is31fl3194`, `is31fl3216a`, `is31fl3733`, `lp3943`, `lp5012`, `lp5562`, `lp5569`, `pca9633`, `sct2024`, `sx1509b` | I²C, SPI, UART, shift-register & custom wires |
 | **Storage & Memory** | `at24c02`, `at45db041e`, `w25q16jv` | I²C, SPI |
 | **Signals, Captures, Jumpers & Bus Peers** | `square_wave`, `quadrature_encoder`, `pwm_capture`, `logic_capture`, `sn754410`, `jumper`, `jumper_open_drain`, `jumper_open_drain_clock`, `jumper_open_drain_clock_edge`, `spi_page_target`, `spi_page_controller`, `i2c_page_controller` | GPIO, PWM, edge capture, PIO link, SPI peer, I²C controller |
@@ -124,7 +124,7 @@ METALCLAW_LINE_PULLUPS=OFF \
     just build
 ```
 
-You can also build the Linux host harness (MicroPython's unix port with the `metalclaw` module, core, and all 86 models over `core/ports/host`) or compile `metalclaw_core` standalone on the host:
+You can also build the Linux host harness (MicroPython's unix port with the `metalclaw` module, core, and all 90 models over `core/ports/host`) or compile `metalclaw_core` standalone on the host:
 
 ```sh
 just build-host                                                     # build/host/mpy/metalclaw-host
@@ -185,7 +185,7 @@ core/                         harness firmware core, MicroPython module, and por
   ports/rp2/                  RP2040/RP2350 port: TinyUSB owner, REPL, HAL engines, boards
   ports/host/                 Linux host port and Renode bridge (BRIDGE.md)
   third_party/micropython/    MicroPython v1.28.0 (pinned, never patched in place)
-devices/                      64 self-contained device packages (86 models)
+devices/                      68 self-contained device packages (90 models)
 test/
   rig/                        pytest runner, hardware/sim platforms, Zephyr DUT fixture, unit selection
   cases/                      harness-wide test cases

@@ -16,6 +16,10 @@ ABI (`MCLW_ABI_VERSION`).
   level of each kind timed.
 - `sn754410`: a TI SN754410 quadruple half-H driver, each pair's drive
   read from the DUT's PWM on its inputs.
+- `crsf_receiver`, a CRSF (Crossfire) RC receiver on its UART to a flight
+  controller: RC channels and link statistics frames at set periods on the
+  simulation clock, a lost link that stops the channels, and the telemetry
+  frames the board under test sends back, CRC-checked and kept.
 
 ### Harness
 

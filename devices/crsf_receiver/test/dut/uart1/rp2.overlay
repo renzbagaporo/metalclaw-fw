@@ -1,0 +1,39 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+
+/* As the UART0 image, on UART1. */
+/ {
+	chosen {
+		/delete-property/ zephyr,console;
+		/delete-property/ zephyr,shell-uart;
+	};
+
+	aliases {
+		modem-uart = &uart1;
+	};
+};
+
+&pinctrl {
+	uart1_harness: uart1_harness {
+		group1 {
+			pinmux = <UART1_TX_P8>;
+		};
+		group2 {
+			pinmux = <UART1_RX_P9>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+};
+
+/*
+ * UART1 on the straight-through pins: the DUT's GP8 (TX) reaches the
+ * harness's GP8 and the harness's GP9 reaches the DUT's GP9 (RX). That
+ * pair is no PL011's TX and RX on the harness, so the harness serves it
+ * with its PIO UART.
+ */
+&uart1 {
+	status = "okay";
+	current-speed = <420000>;
+	pinctrl-0 = <&uart1_harness>;
+	pinctrl-names = "default";
+};
