@@ -357,9 +357,10 @@ Images exist for `bmp388` (I2C) and `bmp388/spi`, `ads7883`, `icm4268x`,
 `neo_m8n` (UART0), `neo_m8n/uart1` and `neo_m8n/nmea` (Zephyr's generic NMEA
 driver on UART1), `sx126x` (Zephyr's loramac-node driver), `sx126x/native`
 (its native driver) and `sx126x/raw` (a bare SPI device for byte-level
-cases), `console_bridge`, whose image echoes its console UART, and
+cases), `console_bridge`, whose image echoes its console UART,
 `cellular/sim7080g`, `cellular/a7672x`, `cellular/sequans_monarch` and
-`cellular/sim7000`.
+`cellular/sim7000`, and `crsf_receiver` (UART0) and `crsf_receiver/uart1`,
+raw UARTs at 420000 baud.
 
 The overlays follow the `fixture` description above: the SPI bus is
 GP18/GP19/GP16 with one GPIO chip select per part (the PL022's own chip

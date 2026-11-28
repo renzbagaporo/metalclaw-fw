@@ -32,7 +32,8 @@ The smoke image binds nothing and needs no overlay. A device that needs
 DUT-side wiring brings its own from `devices/<name>/test/dut/rp2.overlay`,
 which `just build-dut <name>` applies on top of the board: `bmp388` (and the
 `bmp388/spi` variant), `ads7883`, `icm4268x`, `neo_m8n`, `sx126x` (and
-its `sx126x/native` and `sx126x/raw` variants) and `console_bridge` have one.
+its `sx126x/native` and `sx126x/raw` variants), `console_bridge` and
+`crsf_receiver` (and its `crsf_receiver/uart1` variant) have one.
 A variant comes from `devices/<name>/test/dut/<variant>/rp2.overlay`, built
 with `just build-dut <name>/<variant>`; the `cellular` package has one per
 model: `cellular/sim7080g`, `cellular/a7672x`, `cellular/sequans_monarch`

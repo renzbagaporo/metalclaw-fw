@@ -5,7 +5,7 @@
 A device is whatever the board under test finds on the other side of a pin,
 and anything a user can name in `attach()`. Each one is a directory under
 `devices/` that defines one `struct mclw_model` and nothing else the
-runtime needs to know about. Sixty-three exist:
+runtime needs to know about. Sixty-four exist:
 [`swd_probe`](../devices/swd_probe/README.md), a CMSIS-DAP v2 debug probe;
 [`console_bridge`](../devices/console_bridge/README.md), a USB serial port on
 the board's console UART;
@@ -82,6 +82,9 @@ converter on SPI;
 I2C with its INT/SQW pin;
 [`zfm20`](../devices/zfm20/README.md), ZhianTec's ZFM-20 fingerprint module
 on a UART;
+[`crsf_receiver`](../devices/crsf_receiver/README.md), a CRSF (Crossfire) RC
+receiver on its UART to a flight controller, sending channels and link
+statistics and taking telemetry;
 [`mcp4728`](../devices/mcp4728/README.md), Microchip's MCP4728 quad 12-bit
 DAC on I2C;
 [`vl53l0x`](../devices/vl53l0x/README.md), ST's VL53L0X time-of-flight ranging sensor on
